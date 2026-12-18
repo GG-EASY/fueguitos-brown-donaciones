@@ -321,12 +321,6 @@ h1 {
   border-radius: 999px;
 }
 
-.amount-desc {
-  width: 100%;
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
 /* Fallback when accent-color is unsupported */
 @supports not (accent-color: #37b79d) {
   .amount-option input[type="radio"] {
