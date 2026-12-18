@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doná a Fueguitos Brown — Infancias Libres</title>
+  <meta name="description" content="Acompañá el trabajo de Fueguitos Brown por la inclusión socio-cultural de niños, niñas, adolescentes y mujeres en Almirante Brown." />
+  <meta name="theme-color" content="#f39200" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#main-heading" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="https://www.fueguitosbrown.com.ar/" target="_blank" rel="noopener noreferrer" class="brand" aria-label="Fueguitos Brown, sitio oficial">
+        <img src="assets/logo.png" alt="Logo de Fueguitos Brown" width="56" height="56" class="brand-logo" />
+        <span class="brand-text">
+          <strong class="brand-name">Fueguitos Brown</strong>
+          <span class="brand-tagline">Infancias Libres · Almirante Brown</span>
+        </span>
+      </a>
+      <nav aria-label="Principal" class="header-nav">
+        <a href="https://www.fueguitosbrown.com.ar/" target="_blank" rel="noopener noreferrer" class="nav-link">Sitio oficial</a>
+        <a href="#donar" class="nav-cta">¡Donar ahora!</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Asociación Civil sin fines de lucro</p>
+          <h1 id="main-heading" tabindex="-1">Tu aporte enciende oportunidades en Almirante Brown</h1>
+          <p class="hero-lead">
+            Trabajamos por la inclusión socio-cultural de niños, niñas, adolescentes y mujeres en situación de vulnerabilidad, sosteniendo espacios educativos, culturales y comunitarios.
+          </p>
+          <ul class="impact-tags" aria-label="Programas activos">
+            <li>Farolas en Brown</li>
+            <li>Lecturas Itinerantes</li>
+            <li>Puentes Digitales</li>
+            <li>Átomos en acción</li>
+            <li>El Club del Cepillo</li>
+            <li>Tramar Saberes</li>
+          </ul>
+        </div>
+
+        <section id="donar" class="donation-card" aria-labelledby="form-heading">
+          <h2 id="form-heading" class="card-title">Elegí tu donación</h2>
+          <p class="card-subtitle">Montos expresados en pesos argentinos (ARS).</p>
+
+          <form id="donation-form" name="donaciones-fueguitos" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="form-heading">
+            <input type="hidden" name="form-name" value="donaciones-fueguitos" />
+            <p class="visually-hidden" aria-hidden="true">
+              <label>No completar si sos humano: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+            </p>
+
+            <fieldset class="amount-fieldset">
+              <legend>Monto de tu aporte</legend>
+              <div class="amount-grid">
+                <label class="amount-option" for="monto-25k">
+                  <input type="radio" id="monto-25k" name="monto" value="25000" data-label="$ 25.000 ARS" required />
+                  <span class="amount-content">
+                    <span class="amount-value">$ 25.000</span>
+                    <span class="amount-currency">ARS</span>
+                    <span class="amount-desc">Útiles escolares y material de lectura</span>
+                  </span>
+                </label>
+
+                <label class="amount-option" for="monto-50k">
+                  <input type="radio" id="monto-50k" name="monto" value="50000" data-label="$ 50.000 ARS" checked />
+                  <span class="amount-content">
+                    <span class="amount-badge">Más elegido</span>
+                    <span class="amount-value">$ 50.000</span>
+                    <span class="amount-currency">ARS</span>
+                    <span class="amount-desc">Sostiene talleres culturales y meriendas</span>
+                  </span>
+                </label>
+
+                <label class="amount-option" for="monto-100k">
+                  <input type="radio" id="monto-100k" name="monto" value="100000" data-label="$ 100.000 ARS" />
+                  <span class="amount-content">
+                    <span class="amount-value">$ 100.000</span>
+                    <span class="amount-currency">ARS</span>
+                    <span class="amount-desc">Equipamiento y apoyo integral comunitario</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="donor-name">Nombre y apellido <span aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="donor-name"
+                name="nombre"
+                autocomplete="name"
+                enterkeyhint="next"
+                required
+                minlength="2"
+                data-error="donor-name-error"
+              />
+              <div id="donor-name-error" class="error-msg">
+                <span role="img" aria-label="Error">⚠</span> Ingresá tu nombre y apellido (al menos 2 caracteres).
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="donor-email">Correo electrónico <span aria-hidden="true">*</span></label>
+              <span id="donor-email-hint" class="hint">Formato: nombre@ejemplo.com</span>
+              <input
+                type="email"
+                id="donor-email"
+                name="email"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="done"
+                required
+                aria-describedby="donor-email-hint"
+                data-error="donor-email-error"
+              />
+              <div id="donor-email-error" class="error-msg">
+                <span role="img" aria-label="Error">⚠</span> Ingresá un correo válido, por ejemplo nombre@ejemplo.com.
+              </div>
+            </div>
+
+            <button type="submit" id="submit-btn" class="submit-btn">
+              Donar $ 50.000 ARS
+            </button>
+          </form>
+
+          <div id="confirmation-panel" class="confirmation-panel" role="status" aria-live="polite" hidden>
+            <div class="confirmation-icon" aria-hidden="true">✓</div>
+            <h3>¡Gracias por sumarte, <span id="confirm-name"></span>!</h3>
+            <p>
+              Registramos tu intención de donar <strong id="confirm-amount"></strong> a Fueguitos Brown.
+            </p>
+            <p class="confirm-note">
+              Para completar el pago de forma segura, podés continuar por Mercado Pago oficial o escribirnos a
+              <a href="mailto:somosfueguitosbrown@gmail.com">somosfueguitosbrown@gmail.com</a>.
+            </p>
+            <div class="confirm-actions">
+              <a
+                href="https://www.mercadopago.com.ar/subscriptions/checkout?preapproval_plan_id=2c93808492bf1ff80192d3321e64054f"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="submit-btn"
+              >
+                Completar en Mercado Pago
+              </a>
+              <button type="button" id="reset-btn" class="secondary-btn">
+                Elegir otro monto
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="quote-band">
+      <div class="container quote-inner">
+        <blockquote>
+          “Porque amasar un pan y escribir un cuento son cosas muy parecidas. Porque repartir un pan entre todos y leer un cuento en voz alta son las más antiguas costumbres del amor.”
+        </blockquote>
+        <cite>— Liliana Bodoc</cite>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">Fueguitos Brown</strong>
+        <p>Quintana 639, Burzaco · Almirante Brown, Buenos Aires</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:somosfueguitosbrown@gmail.com">somosfueguitosbrown@gmail.com</a>
+        <a href="https://www.fueguitosbrown.com.ar/" target="_blank" rel="noopener noreferrer">fueguitosbrown.com.ar</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

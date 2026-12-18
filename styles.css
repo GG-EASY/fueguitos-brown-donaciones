@@ -1,0 +1,562 @@
+:root {
+  --orange: #f39200;
+  --orange-deep: #c97300;
+  --orange-footer: #de911e;
+  --cream: #fff2de;
+  --teal: #37b79d;
+  --teal-hover: #2d907c;
+  --teal-text-on-light: #1e7a67;
+  --charcoal: #414141;
+  --text-muted: #595959;
+  --bg: #ffffff;
+  --bg-soft: #fefff9;
+  --border: #d4d4d4;
+  --error: #c5221f;
+  --error-bg: #fce8e6;
+  --success: #188038;
+  --radius: 12px;
+  --shadow: 0 12px 32px rgba(65, 65, 65, 0.1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  color: var(--charcoal);
+  background: var(--bg-soft);
+  line-height: 1.6;
+  accent-color: var(--teal);
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--charcoal);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  z-index: 100;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  border-radius: 8px;
+}
+
+.container {
+  width: min(1120px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+/* Header */
+.site-header {
+  background: var(--bg);
+  border-bottom: 3px solid var(--orange);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.85rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--charcoal);
+}
+
+.brand-logo {
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: "Nunito", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--orange-deep);
+  line-height: 1.2;
+}
+
+.brand-tagline {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-link {
+  color: var(--charcoal);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+}
+
+.nav-link:hover {
+  background: var(--cream);
+}
+
+.nav-cta {
+  background: var(--teal);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  transition: background-color 0.15s ease;
+}
+
+.nav-cta:hover {
+  background: var(--teal-hover);
+}
+
+:is(a, button, input):focus-visible {
+  outline: 3px solid var(--charcoal);
+  outline-offset: 2px;
+}
+
+/* Hero & Layout */
+.hero {
+  padding-block: clamp(2rem, 5vw, 4rem);
+  background: linear-gradient(160deg, var(--cream) 0%, var(--bg-soft) 55%);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 880px) {
+  .hero-grid {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 3rem;
+  }
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--teal-text-on-light);
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-family: "Nunito", sans-serif;
+  font-size: clamp(2rem, 3.8vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--charcoal);
+}
+
+.hero-lead {
+  margin: 0 0 1.5rem;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+}
+
+.impact-tags {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.impact-tags li {
+  background: var(--bg);
+  border: 1px solid #eed6b3;
+  color: var(--charcoal);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+}
+
+/* Donation Card */
+.donation-card {
+  background: var(--bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border-top: 5px solid var(--orange);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.card-title {
+  margin: 0 0 0.25rem;
+  font-family: "Nunito", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--orange-deep);
+}
+
+.card-subtitle {
+  margin: 0 0 1.5rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* Amount Fieldset */
+.amount-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.5rem;
+}
+
+.amount-fieldset legend {
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--charcoal);
+}
+
+.amount-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.amount-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 64px;
+  padding: 0.9rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.amount-option:hover {
+  background: var(--cream);
+  border-color: var(--orange);
+}
+
+.amount-option:has(input:checked) {
+  border-color: var(--teal);
+  background: #effaf7;
+}
+
+.amount-option input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.amount-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.6rem;
+}
+
+.amount-value {
+  font-family: "Nunito", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--charcoal);
+}
+
+.amount-currency {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--teal-text-on-light);
+}
+
+.amount-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--orange);
+  color: #1f1f1f;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+
+.amount-desc {
+  width: 100%;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Fallback when accent-color is unsupported */
+@supports not (accent-color: #37b79d) {
+  .amount-option input[type="radio"] {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+  }
+
+  .amount-option::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #767676;
+    background: #ffffff;
+    flex-shrink: 0;
+  }
+
+  .amount-option:has(input:checked)::before {
+    border-color: var(--teal);
+    background: radial-gradient(circle, var(--teal) 45%, #ffffff 50%);
+  }
+}
+
+/* Text Fields */
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.3rem;
+  margin-block-end: 1.25rem;
+}
+
+.field label {
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.field input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  padding: 0.7rem 0.85rem;
+  border: 2px solid #767676;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--charcoal);
+}
+
+.field input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--error);
+  background: var(--error-bg);
+}
+
+.field input:is(:user-valid, .user-valid-fallback) {
+  border-color: var(--success);
+}
+
+.error-msg {
+  display: none;
+  color: var(--error);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.field input:is(:user-invalid, .user-invalid-fallback) + .error-msg {
+  display: block;
+}
+
+/* Buttons */
+.submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.85rem 1.25rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--teal);
+  color: #ffffff;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.submit-btn:hover {
+  background: var(--teal-hover);
+}
+
+.secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--charcoal);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--charcoal);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.secondary-btn:hover {
+  background: var(--cream);
+}
+
+/* Confirmation Panel */
+.confirmation-panel {
+  text-align: center;
+  padding-block: 0.5rem;
+}
+
+.confirmation-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: #effaf7;
+  color: var(--teal-text-on-light);
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.confirmation-panel h3 {
+  margin: 0 0 0.5rem;
+  font-family: "Nunito", sans-serif;
+  font-size: 1.4rem;
+}
+
+.confirm-note {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.confirm-note a {
+  color: var(--teal-text-on-light);
+  font-weight: 700;
+}
+
+.confirm-actions {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* Quote Band */
+.quote-band {
+  background: var(--cream);
+  border-top: 1px solid #eed6b3;
+  padding-block: 2.25rem;
+}
+
+.quote-inner {
+  text-align: center;
+  max-width: 760px;
+}
+
+.quote-inner blockquote {
+  margin: 0 0 0.5rem;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--charcoal);
+}
+
+.quote-inner cite {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--orange-deep);
+}
+
+/* Footer */
+.site-footer {
+  background: var(--charcoal);
+  color: var(--orange-footer);
+  padding-block: 2rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer-brand {
+  font-family: "Nunito", sans-serif;
+  font-size: 1.15rem;
+}
+
+.site-footer p {
+  margin: 0.25rem 0 0;
+  color: #e5e5e5;
+  font-size: 0.9rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-links a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-links a:hover {
+  color: var(--orange-footer);
+}
+
+@media (max-width: 560px) {
+  .nav-link {
+    display: none;
+  }
+}
