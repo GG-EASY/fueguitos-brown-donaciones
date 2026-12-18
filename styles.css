@@ -126,26 +126,15 @@ body {
   color: var(--charcoal);
   text-decoration: none;
   font-weight: 600;
-  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+  padding: 0.45rem 0.75rem;
   border-radius: 8px;
+  border: 1px solid #e2e2e2;
 }
 
 .nav-link:hover {
   background: var(--cream);
-}
-
-.nav-cta {
-  background: var(--teal);
-  color: #ffffff;
-  text-decoration: none;
-  font-weight: 700;
-  padding: 0.6rem 1.1rem;
-  border-radius: 8px;
-  transition: background-color 0.15s ease;
-}
-
-.nav-cta:hover {
-  background: var(--teal-hover);
+  border-color: var(--orange);
 }
 
 :is(a, button, input):focus-visible {
@@ -153,67 +142,121 @@ body {
   outline-offset: 2px;
 }
 
-/* Hero & Layout */
+/* Hero & Layout (Mobile-first) */
 .hero {
-  padding-block: clamp(2rem, 5vw, 4rem);
+  padding-block: 1.25rem 2.25rem;
   background: linear-gradient(160deg, var(--cream) 0%, var(--bg-soft) 55%);
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem;
+  gap: 1.5rem;
   align-items: start;
 }
 
-@media (min-width: 880px) {
-  .hero-grid {
-    grid-template-columns: 1fr 1.1fr;
-    gap: 3rem;
-  }
+.hero-copy {
+  min-width: 0;
 }
 
-.eyebrow {
-  margin: 0 0 0.75rem;
+.anniversary-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+  margin-bottom: 0.85rem;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 2px solid var(--orange);
+  box-shadow: 0 4px 14px rgba(243, 146, 0, 0.16);
+}
+
+.anniversary-years {
+  background: var(--orange);
+  color: #1f1f1f;
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
   font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+
+.anniversary-range {
+  font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--teal-text-on-light);
+  color: var(--charcoal);
 }
 
 h1 {
-  margin: 0 0 1rem;
+  margin: 0 0 0.75rem;
   font-family: "Nunito", sans-serif;
-  font-size: clamp(2rem, 3.8vw, 2.85rem);
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
   font-weight: 800;
   line-height: 1.15;
   color: var(--charcoal);
 }
 
 .hero-lead {
-  margin: 0 0 1.5rem;
-  font-size: 1.05rem;
+  margin: 0 0 1rem;
+  font-size: 0.98rem;
   color: var(--text-muted);
 }
 
 .impact-tags {
   list-style: none;
-  padding: 0;
+  padding: 0 0 0.35rem;
   margin: 0;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.impact-tags::-webkit-scrollbar {
+  display: none;
 }
 
 .impact-tags li {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
   background: var(--bg);
   border: 1px solid #eed6b3;
   color: var(--charcoal);
-  font-size: 0.875rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  padding: 0.4rem 0.75rem;
+  padding: 0.45rem 0.85rem;
   border-radius: 999px;
+  white-space: nowrap;
+}
+
+@media (min-width: 880px) {
+  .hero {
+    padding-block: 3.25rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 3rem;
+  }
+
+  .hero-lead {
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .impact-tags {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+
+  .impact-tags li {
+    white-space: normal;
+  }
 }
 
 /* Donation Card */
@@ -547,10 +590,4 @@ h1 {
 
 .footer-links a:hover {
   color: var(--orange-footer);
-}
-
-@media (max-width: 560px) {
-  .nav-link {
-    display: none;
-  }
 }
