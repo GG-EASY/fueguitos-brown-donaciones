@@ -3,12 +3,23 @@ const submitBtn = document.getElementById('submit-btn');
 const confirmationPanel = document.getElementById('confirmation-panel');
 const confirmName = document.getElementById('confirm-name');
 const confirmAmount = document.getElementById('confirm-amount');
+const confirmMpLink = document.getElementById('confirm-mp-link');
 const resetBtn = document.getElementById('reset-btn');
 const amountInputs = form.querySelectorAll('input[name="monto"]');
 
+const DEFAULT_MP_URL =
+  'https://www.mercadopago.com.ar/subscriptions/checkout?preapproval_plan_id=2c93808492bf1ff80192d3321e64054f';
+
+const getSelectedAmount = () => form.querySelector('input[name="monto"]:checked');
+
 const getSelectedAmountLabel = () => {
-  const checked = form.querySelector('input[name="monto"]:checked');
+  const checked = getSelectedAmount();
   return checked ? checked.dataset.label : '$ 50.000 ARS';
+};
+
+const getSelectedAmountUrl = () => {
+  const checked = getSelectedAmount();
+  return checked?.dataset.url || DEFAULT_MP_URL;
 };
 
 const updateSubmitLabel = () => {
@@ -138,8 +149,13 @@ form.addEventListener('submit', (e) => {
   }
 
   const data = new FormData(form);
+  const paymentUrl = getSelectedAmountUrl();
   confirmName.textContent = String(data.get('nombre') || '').trim();
   confirmAmount.textContent = getSelectedAmountLabel();
+  confirmMpLink.href = paymentUrl;
+
+  // Open the selected Mercado Pago link directly in a new tab
+  window.open(paymentUrl, '_blank', 'noopener,noreferrer');
 
   // Best-effort Netlify Forms submission when hosted on Netlify
   fetch('/', {
