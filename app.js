@@ -177,38 +177,51 @@ resetBtn.addEventListener('click', () => {
 // Mobile auto-carousel for .impact-tags (pauses on user interaction / reduced motion)
 const impactTags = document.querySelector('.impact-tags');
 if (impactTags) {
-  const mobileMq = window.matchMedia('(max-width: 879px)');
   const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
   let paused = false;
+  let resumeTimer;
 
   const pauseCarousel = () => {
+    clearTimeout(resumeTimer);
     paused = true;
   };
-  const resumeCarousel = () => {
-    paused = false;
+  const scheduleResume = (delay = 2500) => {
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => {
+      paused = false;
+    }, delay);
   };
 
   impactTags.addEventListener('pointerdown', pauseCarousel, { passive: true });
   impactTags.addEventListener('touchstart', pauseCarousel, { passive: true });
+  impactTags.addEventListener('pointerup', () => scheduleResume(), { passive: true });
+  impactTags.addEventListener('pointercancel', () => scheduleResume(), { passive: true });
+  impactTags.addEventListener('touchend', () => scheduleResume(), { passive: true });
   impactTags.addEventListener('focusin', pauseCarousel);
-  impactTags.addEventListener('touchend', () => setTimeout(resumeCarousel, 3000), { passive: true });
-  impactTags.addEventListener('focusout', resumeCarousel);
+  impactTags.addEventListener('focusout', () => scheduleResume(1000));
 
   setInterval(() => {
-    if (paused || !mobileMq.matches || reducedMotionMq.matches) return;
+    if (paused || reducedMotionMq.matches) return;
     const maxScroll = impactTags.scrollWidth - impactTags.clientWidth;
-    if (maxScroll <= 0) return;
+    if (maxScroll <= 4) return;
 
-    if (impactTags.scrollLeft >= maxScroll - 4) {
+    if (impactTags.scrollLeft >= maxScroll - 8) {
       impactTags.scrollTo({ left: 0, behavior: 'smooth' });
-    } else {
-      const nextItem = [...impactTags.children].find(
-        (li) => li.offsetLeft > impactTags.scrollLeft + 8
-      );
-      impactTags.scrollTo({
-        left: nextItem ? nextItem.offsetLeft : 0,
-        behavior: 'smooth',
-      });
+      return;
     }
-  }, 2400);
+
+    const listLeft = impactTags.getBoundingClientRect().left;
+    const nextItem = [...impactTags.children].find(
+      (li) => li.getBoundingClientRect().left - listLeft > 12
+    );
+
+    const targetLeft = nextItem
+      ? impactTags.scrollLeft + (nextItem.getBoundingClientRect().left - listLeft)
+      : 0;
+
+    impactTags.scrollTo({
+      left: Math.min(targetLeft, maxScroll),
+      behavior: 'smooth',
+    });
+  }, 2200);
 }
