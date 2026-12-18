@@ -173,3 +173,42 @@ resetBtn.addEventListener('click', () => {
   form.hidden = false;
   form.querySelector('input[name="monto"]:checked')?.focus();
 });
+
+// Mobile auto-carousel for .impact-tags (pauses on user interaction / reduced motion)
+const impactTags = document.querySelector('.impact-tags');
+if (impactTags) {
+  const mobileMq = window.matchMedia('(max-width: 879px)');
+  const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = false;
+
+  const pauseCarousel = () => {
+    paused = true;
+  };
+  const resumeCarousel = () => {
+    paused = false;
+  };
+
+  impactTags.addEventListener('pointerdown', pauseCarousel, { passive: true });
+  impactTags.addEventListener('touchstart', pauseCarousel, { passive: true });
+  impactTags.addEventListener('focusin', pauseCarousel);
+  impactTags.addEventListener('touchend', () => setTimeout(resumeCarousel, 3000), { passive: true });
+  impactTags.addEventListener('focusout', resumeCarousel);
+
+  setInterval(() => {
+    if (paused || !mobileMq.matches || reducedMotionMq.matches) return;
+    const maxScroll = impactTags.scrollWidth - impactTags.clientWidth;
+    if (maxScroll <= 0) return;
+
+    if (impactTags.scrollLeft >= maxScroll - 4) {
+      impactTags.scrollTo({ left: 0, behavior: 'smooth' });
+    } else {
+      const nextItem = [...impactTags.children].find(
+        (li) => li.offsetLeft > impactTags.scrollLeft + 8
+      );
+      impactTags.scrollTo({
+        left: nextItem ? nextItem.offsetLeft : 0,
+        behavior: 'smooth',
+      });
+    }
+  }, 2400);
+}
