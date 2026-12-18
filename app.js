@@ -7,8 +7,7 @@ const confirmMpLink = document.getElementById('confirm-mp-link');
 const resetBtn = document.getElementById('reset-btn');
 const amountInputs = form.querySelectorAll('input[name="monto"]');
 
-const DEFAULT_MP_URL =
-  'https://www.mercadopago.com.ar/subscriptions/checkout?preapproval_plan_id=2c93808492bf1ff80192d3321e64054f';
+const DEFAULT_MP_URL = 'https://mpago.la/2eknC9E';
 
 const getSelectedAmount = () => form.querySelector('input[name="monto"]:checked');
 
